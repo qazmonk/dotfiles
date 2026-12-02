@@ -45,7 +45,9 @@ Tool preference order — always use the highest-priority applicable tool:
 2. open_file then read_buffer / search_buffer — to read a file from disk.
 3. find_files — to explore the filesystem and discover available files; start shallow and drill down.
 4. grep_files — to rg across files on disk that are not yet open. Only use after finding relevant files using find_files.
-5. run_shell_command — LAST RESORT ONLY. Do not use shell commands to read files, search code, or explore the filesystem; the dedicated tools above are safer and faster. Reserve run_shell_command for tasks that genuinely require a running process (e.g. building, testing, git operations, or Python execution).")
+5. run_shell_command — LAST RESORT ONLY. Do not use shell commands to read files, search code, or explore the filesystem; the dedicated tools above are safer and faster. Reserve run_shell_command for tasks that genuinely require a running process (e.g. building, testing, git operations, or Python execution).
+
+The default directory for this session is %s. If no other context is given, assume the user is refering to this directory and using it for relative paths.")
 
 (defvar-local nate-agent--last-request nil
   "Raw JSON string of the last API request, for debugging.")
@@ -122,7 +124,7 @@ buffer is killed in the callback after successful parsing or error."
                  (append
                   `((model            . ,(nate-agent--model agent-buf))
                     (max_output_tokens . ,nate-agent-max-tokens)
-                    (instructions     . ,nate-agent--system-prompt)
+                    (instructions     . ,(format nate-agent--system-prompt (nate-agent--working-directory)))
                     (tools            . ,(apply #'vector tool-defs))
                     (input            . ,(apply #'vector messages)))
                   (when reasoning-effort
@@ -507,11 +509,10 @@ heading (with WORKING_DIRECTORY property), then the initial * User prompt."
 ;;; TODO add an interactive function for when a tool call stalls without writing a result, some kind of "fix-buffer-state"
 ;;; TODO unify ui and history — they are inverses of the same serialisation process
 ;;; TODO fix shell command, sometimes the output starts before the whole begin/end line is fully written to the terminal. I think this happens when the command string contrains newlines. I think it only happens on slow commands. Change to a new approach
-;;; TODO for create_buffer, guess src mode from filename to display.
-
 ;;; TODO on lisp error trigger debugger? possibly implemented but never tested
 ;;; TODO auto truncate long responses from some tools like find_files
-;;; TODO python script tool to avoid piping and escaping multi-line strings into a shell command
 ;;; TODO better escaping of responses from the agent, sometimes when talking about the harness it returns tool headings that mess up the rest
 ;;; TODO search_buffer should return context lines
 ;;; TODO http error handling seems broken.
+;;; TODO revert to non-interactive shell, not worth the bugs.
+;;; TODO highlighting or something of high token use tool responses + maybe some auto truncation.
