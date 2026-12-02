@@ -270,23 +270,23 @@ If the new path's directories does not exist, create them."
 ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-;; Better UNIX terminal 
-(load-file (expand-file-name "mixins/vterm-config.el" user-emacs-directory))
 
 ;; AI, spooky
-(load-file (expand-file-name "mixins/llms.el" user-emacs-directory))
+; (load-file (expand-file-name "mixins/llms.el" user-emacs-directory))
 
 ;; Custom LLM agent (learning project)
 (add-to-list 'load-path (expand-file-name "mixins" user-emacs-directory))
-(require 'nate-agent)
-(require 'nate-agent-tools)
-(require 'nate-agent-ui)
-(require 'nate-agent-history)
+; (require 'nate-agent)
+; (require 'nate-agent-tools)
+; (require 'nate-agent-ui)
+; (require 'nate-agent-history)
 
 ;; Remote editing: log slow/failed TRAMP calls to ~/.emacs.d/remote-log/
 (require 'nate-remote-log)
 (nate-remote-log-mode 1)
 
+;; Start with a terminal
+(setq initial-buffer-choice #'eat)
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;
