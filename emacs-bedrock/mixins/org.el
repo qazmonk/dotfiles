@@ -97,7 +97,10 @@
 
   :bind (:map global-map
               ("C-c l s" . org-store-link)          ; Mnemonic: link → store
-              ("C-c l i" . org-insert-link-global)) ; Mnemonic: link → insert
+              ("C-c l i" . org-insert-link-global)  ; Mnemonic: link → insert
+	      ("M-u" . outline-up-heading)
+	      ("M-n" . outline-next-heading)
+	      ("M-p" . outline-previous-heading))
   :config
   (require 'oc-csl)                     ; citation support
   (add-to-list 'org-export-backends 'md)
@@ -226,6 +229,13 @@
   :config
   (setq org-journal-dir "~/Documents/org-journal/"))
 
+(use-package org-contrib
+  :demand t
+  :ensure t
+  :config
+  (require 'org-checklist)
+  (require 'org-habit))
+
 (use-package org
   :demand t
   :config
@@ -236,3 +246,6 @@
      (shell . t)))
   (setq org-src-preserve-indentation t)
   (setq org-startup-folded t))
+(require 'org-habit)                  ; consistency graph in agenda
+(add-to-list 'org-modules 'org-habit)
+(require 'org-checklist)              ; from org-contrib: auto-unchecks

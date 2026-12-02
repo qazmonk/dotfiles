@@ -298,13 +298,15 @@ If the new path's directories does not exist, create them."
    '("f654d73d7a0761cc4f7d99fffe4b16fce1b2d95844f37bc786e455cec744ac75"
      default))
  '(package-selected-packages
-   '(claude-code csv-mode god-mode htmlize inheritenv languagetool
-		 markdown-mode paredit rainbow-delimiters
-		 zenburn-theme))
+   '(claude-code csv-mode eat god-mode htmlize inheritenv languagetool
+		 markdown-mode org-checklist org-contrib org-habit
+		 paredit rainbow-delimiters zenburn-theme))
  '(package-vc-selected-packages
    '((claude-code :url "https://github.com/stevemolitor/claude-code.el")))
  '(safe-local-variable-values
-   '((eval setq-local org-export-with-sub-superscripts nil)
+   '((org-fold-show-context-detail (tags-tree . local)
+				   (default . ancestors))
+     (eval setq-local org-export-with-sub-superscripts nil)
      (org-export-html-head-extra . ""))))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
@@ -312,3 +314,4 @@ If the new path's directories does not exist, create them."
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  )
+(put 'narrow-to-region 'disabled nil)

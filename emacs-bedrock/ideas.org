@@ -1,0 +1,6 @@
+* simple ascii diagram drawing
+- make a black grid of space utility
+- line draw tool done with normal cursor movement
+- rectangular region -> box
+* better "simple" prompt
+- convert git symbols into abbreviations, I can't remember them.
