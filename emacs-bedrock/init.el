@@ -52,7 +52,8 @@
 
 ;; Automatically reread from disk if the underlying file changes
 (setq auto-revert-interval 10)
-(setq auto-revert-check-vc-info t)
+;; Was t (Bedrock default).  With t, the vc-info check breaks TRAMP operations like save sometimes
+(setq auto-revert-check-vc-info nil)
 (global-auto-revert-mode)
 
 ;; Save history of minibuffer
@@ -281,6 +282,10 @@ If the new path's directories does not exist, create them."
 (require 'nate-agent-tools)
 (require 'nate-agent-ui)
 (require 'nate-agent-history)
+
+;; Remote editing: log slow/failed TRAMP calls to ~/.emacs.d/remote-log/
+(require 'nate-remote-log)
+(nate-remote-log-mode 1)
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
